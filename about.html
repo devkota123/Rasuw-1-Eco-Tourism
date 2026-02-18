@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Rasuwa | Eco-Tourism in the Himalayas</title>
+  <meta name="description" content="Learn about Rasuwa district in Nepal, home to Langtang Valley, Gosaikunda Lake, and incredible biodiversity. Discover our eco-tourism mission.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      height: 60vh;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    .page-header-content {
+      text-align: center;
+      color: white;
+      padding: 0 2rem;
+    }
+    
+    .page-header-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+    }
+    
+    .page-header-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .about-section {
+      padding: 5rem 5%;
+    }
+    
+    .about-section:nth-child(even) {
+      background: white;
+    }
+    
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .about-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+    
+    .about-row:last-child {
+      margin-bottom: 0;
+    }
+    
+    .about-row.reverse {
+      direction: rtl;
+    }
+    
+    .about-row.reverse > * {
+      direction: ltr;
+    }
+    
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-dark);
+    }
+    
+    .about-text p {
+      color: var(--gray-dark);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .about-image {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-slow);
+    }
+    
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow-light);
+      transition: var(--transition-medium);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .feature-card i {
+      font-size: 2.5rem;
+      color: var(--accent-green);
+      margin-bottom: 1rem;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .feature-card p {
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    .eco-mission {
+      background: var(--accent-green);
+      color: white;
+      padding: 5rem 5%;
+      text-align: center;
+    }
+    
+    .eco-mission h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .eco-mission p {
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+    
+    .eco-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
+      margin: 3rem auto 0;
+    }
+    
+    .eco-stat {
+      text-align: center;
+    }
+    
+    .eco-stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      display: block;
+    }
+    
+    .eco-stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+      .about-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .about-row.reverse {
+        direction: ltr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="index.html">RASUWA<span>.</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="page-header-content">
+      <h1>About Rasuwa</h1>
+      <p>Discover the heart of the Himalayas, where ancient traditions meet pristine wilderness</p>
+    </div>
+  </header>
+
+  <!-- Introduction Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-row">
+        <div class="about-text">
+          <span class="section-label">Introduction</span>
+          <h2>The Land of Sacred Mountains</h2>
+          <p>Rasuwa District, nestled in the Bagmati Province of Nepal, is a treasure trove of natural beauty and cultural heritage. Located just north of Kathmandu, this Himalayan district is home to the legendary Langtang Valley, often called "the most beautiful valley in the world."</p>
+          <p>From snow-capped peaks soaring above 7,000 meters to lush rhododendron forests, from sacred alpine lakes to ancient monasteries, Rasuwa offers an unparalleled experience for those seeking adventure, spirituality, and connection with nature.</p>
+          <p>The district is named after Rasuwa Gadhi, a historic fort that once guarded the Nepal-Tibet trade route, and today it continues to welcome travelers from around the world with open arms.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/gallery-village.jpg" alt="Rasuwa Landscape">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Langtang Valley Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-row reverse">
+        <div class="about-text">
+          <span class="section-label">Langtang Valley</span>
+          <h2>The Valley of Glaciers</h2>
+          <p>Langtang Valley is Rasuwa's crown jewel, a pristine Himalayan valley that offers some of the most spectacular trekking in Nepal. The valley was tragically affected by the 2015 earthquake, but the resilient local communities have rebuilt, and the valley has emerged even more beautiful and welcoming.</p>
+          <p>The trek takes you through bamboo and rhododendron forests, past thundering waterfalls and sacred lakes, with the mighty Langtang Lirung (7,227m) towering above. Along the way, you'll encounter traditional Tamang and Sherpa villages, ancient Buddhist monasteries, and perhaps even the elusive Red Panda.</p>
+          <p>Key highlights include Kyanjin Gompa, a 3,800-year-old monastery; Tserko Ri, a viewpoint offering panoramic views of the Himalayas; and the Langtang Glacier, one of the most accessible glaciers in Nepal.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/Langtang Valley.png" alt="Langtang Valley">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gosaikunda Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-row">
+        <div class="about-text">
+          <span class="section-label">Sacred Lakes</span>
+          <h2>Gosaikunda: The Abode of Shiva</h2>
+          <p>At an altitude of 4,380 meters lies Gosaikunda, one of the most sacred pilgrimage sites for Hindus and Buddhists alike. According to Hindu mythology, Lord Shiva created this lake by thrusting his trident into the mountain to obtain pure water and cool his throat after consuming poison during the churning of the cosmic ocean.</p>
+          <p>The lake is the source of the Trishuli River and is surrounded by nine other holy lakes, including Bhairab Kunda, Saraswati Kunda, and Surya Kunda. Every year during Janai Purnima (August full moon), thousands of pilgrims make the arduous trek to take a holy dip in the icy waters, believing it washes away sins and brings blessings.</p>
+          <p>The trek to Gosaikunda offers stunning views of the Ganesh Himal, Langtang Lirung, and Manaslu ranges, passing through lush forests, traditional villages, and alpine meadows.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/lake.png" alt="Gosaikunda Lake">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wildlife Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-row reverse">
+        <div class="about-text">
+          <span class="section-label">Biodiversity</span>
+          <h2>Wildlife of Langtang National Park</h2>
+          <p>Established in 1976, Langtang National Park is Nepal's first Himalayan national park and a biodiversity hotspot. The park encompasses diverse ecosystems ranging from subtropical forests to alpine meadows, supporting over 250 species of birds and numerous mammals.</p>
+          <p>The Red Panda, Nepal's adorable mascot, calls these forests home. These endangered creatures are shy and elusive, but with patience and a knowledgeable guide, you might spot one among the bamboo thickets. Other wildlife includes Himalayan black bears, snow leopards, musk deer, and langur monkeys.</p>
+          <p>The park is also a birdwatcher's paradise, with species like the Himalayan monal (Nepal's national bird), blood pheasant, and various eagles and vultures. The spring bloom of rhododendrons paints the hillsides in vibrant reds, pinks, and whites.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/Red Panda.png" alt="Red Panda">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-row">
+        <div class="about-text">
+          <span class="section-label">Culture</span>
+          <h2>The Tamang People & Their Heritage</h2>
+          <p>The Tamang people are the indigenous inhabitants of Rasuwa, with a rich cultural heritage that dates back centuries. Their name comes from the Tibetan word "Tamang," meaning "horse warrior," reflecting their historical role as traders and defenders of the mountain passes.</p>
+          <p>Tamang culture is deeply influenced by Tibetan Buddhism, evident in their colorful monasteries, prayer flags, and mani walls. The Tamang Selo, their traditional music and dance, is recognized by UNESCO as an intangible cultural heritage. The Damphu drum, made from wood and goat skin, accompanies their songs that tell stories of love, nature, and daily life.</p>
+          <p>Sonam Lhosar, the Tamang New Year celebrated in January or February, is a vibrant festival featuring traditional dances, feasts, and religious ceremonies. Visitors are welcomed with open arms and can experience authentic homestays, traditional cuisine, and warm hospitality.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/gallery-culture.jpg" alt="Tamang Culture">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eco-Tourism Mission -->
+  <section class="eco-mission">
+    <h2>Our Eco-Tourism Mission</h2>
+    <p>At Rasuwa Eco-Tourism, we believe that travel should benefit both visitors and the communities they visit. Our mission is to promote sustainable tourism that preserves the natural environment, supports local livelihoods, and celebrates the rich cultural heritage of the Himalayas.</p>
+    <p>Every trek you book contributes directly to conservation efforts, community development projects, and environmental education programs. Together, we can ensure that the beauty of Rasuwa endures for generations to come.</p>
+    <div class="eco-stats">
+      <div class="eco-stat">
+        <span class="eco-stat-number">100%</span>
+        <span class="eco-stat-label">Local Guides</span>
+      </div>
+      <div class="eco-stat">
+        <span class="eco-stat-number">0%</span>
+        <span class="eco-stat-label">Plastic Waste</span>
+      </div>
+      <div class="eco-stat">
+        <span class="eco-stat-number">50%</span>
+        <span class="eco-stat-label">Community Share</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">The Rasuwa Difference</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-leaf"></i>
+        <h3>Sustainable Travel</h3>
+        <p>We practice Leave No Trace principles and support conservation efforts in Langtang National Park.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-users"></i>
+        <h3>Local Communities</h3>
+        <p>Our tours directly benefit local Tamang communities through employment and fair trade.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-certificate"></i>
+        <h3>Expert Guides</h3>
+        <p>Our certified local guides have deep knowledge of the trails, culture, and wildlife.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-heart"></i>
+        <h3>Authentic Experience</h3>
+        <p>Immerse yourself in genuine Himalayan culture with homestays and traditional activities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>RASUWA<span>.</span></h3>
+        <p>Experience the soul of the Himalayas through sustainable eco-tourism. Every journey supports local communities and preserves nature.</p>
+        <div class="contact-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Expeditions</h4>
+        <ul>
+          <li><a href="about.html">Langtang Trek</a></li>
+          <li><a href="about.html">Gosaikunda Lake</a></li>
+          <li><a href="about.html">Wildlife Tours</a></li>
+          <li><a href="about.html">Cultural Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">Get in Touch</a></li>
+          <li><a href="contact.html">Book a Tour</a></li>
+          <li><a href="contact.html">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Rasuwa Eco-Tourism. Designed for Seekers & Explorers.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

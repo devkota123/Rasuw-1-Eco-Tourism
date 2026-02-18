@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Rasuwa Eco-Tourism Visions</title>
+  <meta name="description" content="Explore stunning images of Rasuwa, Nepal. From the majestic Himalayas to sacred lakes, wildlife, and cultural heritage.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      height: 50vh;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/gosaikunda-lake.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    .page-header-content {
+      text-align: center;
+      color: white;
+      padding: 0 2rem;
+    }
+    
+    .page-header-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+    }
+    
+    .page-header-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .gallery-filter {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    
+    .filter-btn {
+      padding: 0.6rem 1.5rem;
+      background: white;
+      border: 2px solid var(--gray-light);
+      border-radius: 50px;
+      font-family: var(--font-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: white;
+    }
+    
+    .gallery-masonry {
+      column-count: 3;
+      column-gap: 1.5rem;
+    }
+    
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: var(--transition-slow);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(60, 110, 71, 0.9), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: var(--transition-medium);
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-overlay h3 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    .gallery-overlay p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+    }
+    
+    .gallery-overlay i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Lightbox Styles */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-medium);
+    }
+    
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+    
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 10px;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .lightbox-caption {
+      position: absolute;
+      bottom: -60px;
+      left: 0;
+      color: white;
+      font-size: 1rem;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 1rem;
+      transition: var(--transition-fast);
+    }
+    
+    .lightbox-nav:hover {
+      color: var(--accent-green);
+    }
+    
+    .lightbox-prev {
+      left: -60px;
+    }
+    
+    .lightbox-next {
+      right: -60px;
+    }
+    
+    @media (max-width: 1024px) {
+      .gallery-masonry {
+        column-count: 2;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .gallery-masonry {
+        column-count: 1;
+      }
+      
+      .lightbox-prev {
+        left: 10px;
+      }
+      
+      .lightbox-next {
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="index.html">RASUWA<span>.</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="page-header-content">
+      <h1>Our Gallery</h1>
+      <p>Glimpses of the Himalayan paradise - landscapes, wildlife, culture, and more</p>
+    </div>
+  </header>
+
+  <!-- Gallery Section -->
+  <section class="section">
+    <!-- Filter Buttons -->
+    <div class="gallery-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="landscape">Landscapes</button>
+      <button class="filter-btn" data-filter="wildlife">Wildlife</button>
+      <button class="filter-btn" data-filter="culture">Culture</button>
+      <button class="filter-btn" data-filter="trekking">Trekking</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-masonry">
+      <div class="gallery-item" data-category="landscape">
+        <img src="images/hero-bg.jpg" alt="Himalayan Mountains">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Himalayan Majesty</h3>
+          <p>Snow-capped peaks at dawn</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="wildlife">
+        <img src="images/Red Panda.png" alt="Red Panda">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Red Panda</h3>
+          <p>The elusive fire fox</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="culture">
+        <img src="images/gallery-culture.jpg" alt="Tamang Dance">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Tamang Dance</h3>
+          <p>Traditional cultural performance</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="landscape">
+        <img src="images/lake.png" alt="Gosaikunda Lake">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Gosaikunda Lake</h3>
+          <p>Sacred alpine waters</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="trekking">
+        <img src="images/Langtang Valley.png" alt="Langtang Valley">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Langtang Valley</h3>
+          <p>The valley of glaciers</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="wildlife">
+        <img src="images/gallery-bird.jpg" alt="Himalayan Monal">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Himalayan Monal</h3>
+          <p>Nepal's national bird</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="culture">
+        <img src="images/gallery-monastery.jpg" alt="Buddhist Monastery">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Kyanjin Gompa</h3>
+          <p>Ancient mountain monastery</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="landscape">
+        <img src="images/gallery-rhododendron.jpg" alt="Rhododendron Forest">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Rhododendron Bloom</h3>
+          <p>Spring in the Himalayas</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="trekking">
+        <img src="images/gallery-bridge.jpg" alt="Suspension Bridge">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Hillary Bridge</h3>
+          <p>Crossing mountain rivers</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="trekking">
+        <img src="images/lake.png" alt="Gosaikunda Pilgrimage">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>The Abode of Shiva</h3>
+          <p>trekking mountain lakes</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="culture">
+        <img src="images/about-image.jpg" alt="Local Life">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Mountain Life</h3>
+          <p>Daily life in Rasuwa</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="landscape">
+        <img src="images/gallery-village.jpg" alt="Mountain Village">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Mountain Village</h3>
+          <p>Traditional settlement</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="wildlife">
+        <img src="images/contact-bg.jpg" alt="Alpine Forest">
+        <div class="gallery-overlay">
+          <i class="fas fa-expand"></i>
+          <h3>Alpine Forest</h3>
+          <p>Lush green valleys</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>RASUWA<span>.</span></h3>
+        <p>Experience the soul of the Himalayas through sustainable eco-tourism. Every journey supports local communities and preserves nature.</p>
+        <div class="contact-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Expeditions</h4>
+        <ul>
+          <li><a href="about.html">Langtang Trek</a></li>
+          <li><a href="about.html">Gosaikunda Lake</a></li>
+          <li><a href="about.html">Wildlife Tours</a></li>
+          <li><a href="about.html">Cultural Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">Get in Touch</a></li>
+          <li><a href="contact.html">Book a Tour</a></li>
+          <li><a href="contact.html">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Rasuwa Eco-Tourism. Designed for Seekers & Explorers.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox">
+    <div class="lightbox-content">
+      <img src="" alt="">
+      <span class="lightbox-close"><i class="fas fa-times"></i></span>
+      <p class="lightbox-caption"></p>
+      <span class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></span>
+      <span class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script>
+    // Gallery Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.dataset.filter;
+        
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+    
+    // Lightbox with Navigation
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = document.querySelector('.lightbox-content img');
+    const lightboxCaption = document.querySelector('.lightbox-caption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const prevBtn = document.querySelector('.lightbox-prev');
+    const nextBtn = document.querySelector('.lightbox-next');
+    
+    let currentIndex = 0;
+    const visibleItems = () => Array.from(document.querySelectorAll('.gallery-item')).filter(item => item.style.display !== 'none');
+    
+    galleryItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        const visible = visibleItems();
+        currentIndex = visible.indexOf(item);
+        openLightbox(item);
+      });
+    });
+    
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      const title = item.querySelector('h3')?.textContent || '';
+      const desc = item.querySelector('p')?.textContent || '';
+      
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title + (desc ? ' - ' + desc : '');
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+    function showPrev() {
+      const visible = visibleItems();
+      currentIndex = (currentIndex - 1 + visible.length) % visible.length;
+      openLightbox(visible[currentIndex]);
+    }
+    
+    function showNext() {
+      const visible = visibleItems();
+      currentIndex = (currentIndex + 1) % visible.length;
+      openLightbox(visible[currentIndex]);
+    }
+    
+    lightboxClose.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+    
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    });
+  </script>
+</body>
+</html>
